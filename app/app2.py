@@ -9,14 +9,14 @@ option = st.radio("Select an option:", ["Split PDF", "Merge PDFs"])
 
 if option == "Split PDF":
     pdf_file = st.file_uploader("Upload a PDF file", type=["pdf"])
-    start_page = st.number_input("Initial page (0-indexed)", min_value=0)
+    start_page = st.number_input("Initial page (1-indexed)", min_value=1)
     end_page = st.number_input("Final page", min_value=1)
     if st.button("Split PDF"):
         if pdf_file:
             reader = PdfReader(pdf_file)
             writer = PdfWriter()
             for i in range(int(start_page), min(int(end_page), len(reader.pages))):
-                writer.add_page(reader.pages[i])
+                writer.add_page(reader.pages[i-1])
             output = BytesIO()
             writer.write(output)
             output.seek(0)
